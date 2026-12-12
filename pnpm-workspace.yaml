@@ -1,0 +1,6 @@
+# Each top-level folder with a package.json is its own project.
+packages:
+  - '*'
+
+allowBuilds:
+  esbuild: true

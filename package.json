@@ -1,0 +1,10 @@
+{
+  "name": "pebble-integrations",
+  "private": true,
+  "description": "Integrations for Pebble devices (Index 01 ring, …)",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "packageManager": "pnpm@11.15.1"
+}

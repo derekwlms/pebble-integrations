@@ -1,0 +1,8 @@
+{
+  "app": "npx tsx infra/app.ts",
+  "watch": { "include": ["**"], "exclude": ["README.md", "dist", "node_modules", "test"] },
+  "context": {
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/core:checkSecretUsage": true
+  }
+}
