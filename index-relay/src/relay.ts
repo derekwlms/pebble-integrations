@@ -29,6 +29,8 @@ export function createHandler(deps: Deps) {
 
     const headers = lowercaseKeys(event.headers)
     if (!sameSecret(headers['authorization'] ?? '', `Bearer ${await deps.webhookToken()}`)) {
+      // Length only, never the value: enough to spot the wrong token pasted into the app.
+      deps.log('unauthorized', { length: headers['authorization']?.length ?? 0 })
       return reply(401, 'unauthorized')
     }
 

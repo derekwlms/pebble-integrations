@@ -63,11 +63,15 @@ redeploy is needed.
 
 ### 3. Deploy
 
+From this `index-relay/` folder (the repo root has no deploy script):
+
 ```sh
 pnpm install
 pnpm test
 pnpm run deploy        # `pnpm deploy` is a different, built-in pnpm command
 ```
+
+From the repo root, the equivalent is `pnpm --filter index-relay run deploy`.
 
 The first deploy to an account/region needs `npx cdk bootstrap` once. The deploy prints `WebhookUrl`.
 
