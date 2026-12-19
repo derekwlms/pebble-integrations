@@ -5,7 +5,7 @@ README, tests and deploy, and they share one pnpm workspace.
 
 | Project | What it does |
 | --- | --- |
-| [`index-relay`](index-relay/) | Webhook for the Index 01 ring. Routes recordings by how you start the sentence: "Ask Claude …" starts a Claude Code session. New phrases and destinations are added here. |
+| [`index-relay`](index-relay/) | Webhook for the Index 01 ring. Routes recordings by how you start the sentence: "Ask Claude …" starts a Claude Code session; "Ask Gemini …" emails you Gemini's answer. New phrases and destinations are added here. |
 
 ```sh
 pnpm install        # whole workspace

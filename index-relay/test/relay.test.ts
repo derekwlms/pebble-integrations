@@ -10,14 +10,18 @@ describe('handler', () => {
   function setup(fire: (request: string) => Promise<Outcome> = async () => ok) {
     const claimed = new Set<string>()
     const asked: string[] = []
+    const askedGemini: string[] = []
     const deps: Deps = {
       webhookToken: async () => TOKEN,
       claim: async (id) => (claimed.has(id) ? false : (claimed.add(id), true)),
       release: async (id) => void claimed.delete(id),
-      targets: { claude: async (request) => (asked.push(request), fire(request)) },
+      targets: {
+        claude: async (request) => (asked.push(request), fire(request)),
+        gemini: async (request) => (askedGemini.push(request), ok),
+      },
       log: () => {},
     }
-    return { handler: createHandler(deps), asked, claimed }
+    return { handler: createHandler(deps), asked, askedGemini, claimed }
   }
   const ok: Outcome = { ok: true, status: 200, detail: 'https://claude.ai/code/session_123' }
 
@@ -50,6 +54,14 @@ describe('handler', () => {
     assert.equal(res.statusCode, 200)
     assert.equal(res.body, ok.detail)
     assert.deepEqual(asked, ['what is a Pebble Index'])
+  })
+
+  it('sends "Ask Gemini …" to the Gemini target', async () => {
+    const { handler, asked, askedGemini } = setup()
+    const res = await handler(await ringEvent(recording('Ask Gemini how far away is the moon')))
+    assert.equal(res.statusCode, 200)
+    assert.deepEqual(askedGemini, ['how far away is the moon'])
+    assert.equal(asked.length, 0)
   })
 
   it('rejects a wrong token without reading the body', async () => {

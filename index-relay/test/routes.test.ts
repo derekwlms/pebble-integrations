@@ -19,6 +19,17 @@ describe('matchRoute', () => {
     })
   }
 
+  for (const [said, request] of [
+    ['Ask Gemini how far away is the moon', 'how far away is the moon'],
+    ['ask jemini, what time is sunset today?', 'what time is sunset today?'],
+  ]) {
+    it(`routes "${said}" to Gemini`, () => {
+      const m = matchRoute(said)
+      assert.equal(m?.route.target, 'gemini')
+      assert.equal(m?.request, request)
+    })
+  }
+
   for (const said of [
     'Remind me to ask Claude about the deploy',
     'Ask Cloudflare support about DNS',

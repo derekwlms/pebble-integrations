@@ -3,7 +3,7 @@
  * Recordings that match nothing are acknowledged and dropped.
  */
 
-export type TargetName = 'claude'
+export type TargetName = 'claude' | 'gemini'
 
 export interface Route {
   name: string
@@ -26,6 +26,11 @@ export const routes: Route[] = [
     name: 'ask-claude',
     pattern: askPattern(['claude', 'claud', 'clawed', 'cloud', 'clod', 'klaud']),
     target: 'claude',
+  },
+  {
+    name: 'ask-gemini',
+    pattern: askPattern(['gemini', 'jemini', 'gemeni']),
+    target: 'gemini',
   },
 ]
 

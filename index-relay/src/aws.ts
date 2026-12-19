@@ -4,10 +4,12 @@ import {
   DynamoDBClient,
   PutItemCommand,
 } from '@aws-sdk/client-dynamodb'
+import { SendEmailCommand, SESv2Client } from '@aws-sdk/client-sesv2'
 import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm'
 
 const ssm = new SSMClient({})
 const ddb = new DynamoDBClient({})
+const ses = new SESv2Client({})
 
 /** Rotated values are picked up within this long, without a redeploy. */
 const SECRET_TTL_MS = 5 * 60_000
@@ -52,4 +54,27 @@ export async function claimDelivery(table: string, deliveryId: string): Promise<
 
 export async function releaseDelivery(table: string, deliveryId: string): Promise<void> {
   await ddb.send(new DeleteItemCommand({ TableName: table, Key: { deliveryId: { S: deliveryId } } }))
+}
+
+export async function sendEmail(message: {
+  from: string
+  to: string
+  subject: string
+  text: string
+  html: string
+}): Promise<string> {
+  const utf8 = (data: string) => ({ Data: data, Charset: 'UTF-8' })
+  const res = await ses.send(
+    new SendEmailCommand({
+      FromEmailAddress: message.from,
+      Destination: { ToAddresses: [message.to] },
+      Content: {
+        Simple: {
+          Subject: utf8(message.subject),
+          Body: { Text: utf8(message.text), Html: utf8(message.html) },
+        },
+      },
+    }),
+  )
+  return res.MessageId ?? ''
 }
